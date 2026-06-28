@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color palette · background changer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #f0f2f5;
+      font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+      padding: 1.5rem;
+    }
+
+    .card {
+      background: rgba(180, 93, 93, 0.7);
+      backdrop-filter: blur(8px);
+      padding: 2rem 1rem 1rem 1rem;
+      border-radius: 1rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), 0 8px 16px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: background 0.3s ease;
+      width: 100%;
+      max-width: 900px;
+      min-height: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Button container at the top */
+    .button-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem 1.5rem;
+      width: 100%;
+      padding-top: 0.5rem;
+    }
+
+    .color-btn {
+      border: none;
+      background: white;
+      padding: 0.9rem 2.2rem;
+      font-size: 1.3rem;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.08), 0 8px 20px rgba(0, 0, 0, 0.05);
+      transition: all 0.25s ease;
+      letter-spacing: 0.5px;
+      min-width: 110px;
+      border: 3px solid transparent;
+      color: #1e1e2f;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.5;
+      transform: scale(0.92);
+      filter: blur(1px);
+    }
+
+    /* Active button style - highlighted, no blur, full opacity */
+    .color-btn.active {
+      opacity: 1;
+      transform: scale(1.05);
+      filter: blur(0px);
+      border-color: #2c2c3e;
+      box-shadow: 0 8px 0 rgba(0, 0, 0, 0.08), 0 12px 28px rgba(0, 0, 0, 0.15);
+    }
+
+    /* each button gets a tiny color swatch + name */
+    .color-btn::before {
+      font-size: 1.6rem;
+      line-height: 1;
+      margin-right: 6px;
+      display: inline-block;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1));
+    }
+
+    /* individual button colors (text & swatch) */
+    .color-btn[data-color="green"] {
+      background: #d4edda;
+      border-color: #05220a;
+      color: green;
+    }
+    .color-btn[data-color="green"]::before {
+      color: #2b7a3b;
+    }
+
+    .color-btn[data-color="blue"] {
+      background: #cfe2ff;
+      border-color: #7aa9f0;
+      color: blue;
+    }
+    .color-btn[data-color="blue"]::before {
+      color: #1a5bbf;
+    }
+
+    .color-btn[data-color="yellow"] {
+      background: #fff3cd;
+      border-color: #f7d44a;
+      color: yellow;
+    }
+    .color-btn[data-color="yellow"]::before {
+      color: #c99d0e;
+    }
+
+    .color-btn[data-color="red"] {
+      background: #f8d7da;
+      border-color: #e07b7b;
+      color: red;
+    }
+    .color-btn[data-color="red"]::before {
+      color: #c73b3b;
+    }
+
+    .color-btn[data-color="black"] {
+      background: #d1d1d1;
+      border-color: #5a5a5a;
+      color: black;
+    }
+    .color-btn[data-color="black"]::before {
+      color: #1f1f1f;
+    }
+
+    /* Active button specific border colors */
+    .color-btn[data-color="green"].active {
+      border-color: #2b7a3b;
+    }
+    .color-btn[data-color="blue"].active {
+      border-color: #1a5bbf;
+    }
+    .color-btn[data-color="yellow"].active {
+      border-color: #c99d0e;
+    }
+    .color-btn[data-color="red"].active {
+      border-color: #c73b3b;
+    }
+    .color-btn[data-color="black"].active {
+      border-color: #1f1f1f;
+    }
+
+    /* hover + active states */
+    .color-btn:hover {
+      transform: scale(0.98);
+      box-shadow: 0 8px 0 rgba(0, 0, 0, 0.06), 0 12px 28px rgba(0, 0, 0, 0.12);
+    }
+
+    .color-btn.active:hover {
+      transform: scale(1.05);
+    }
+
+    .color-btn:active {
+      transform: scale(0.92);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.1);
+    }
+
+    
+
+    /* responsive */
+    @media (max-width: 550px) {
+      .card {
+        padding: 1.5rem 1rem 2rem 1rem;
+        border-radius: 1.5rem;
+        max-width: 100%;
+        min-height: 350px;
+      }
+      .button-grid {
+        gap: 0.7rem;
+      }
+      .color-btn {
+        min-width: 70px;
+        padding: 0.6rem 1rem;
+        font-size: 1rem;
+      }
+      .color-btn::before {
+        font-size: 1.2rem;
+        margin-right: 4px;
+      }
+      .active-color-display {
+        font-size: 1rem;
+        padding: 0.5rem 1.2rem;
+        min-width: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="cardElement">
+    <!-- Buttons at the top -->
+    <div class="button-grid">
+      <button class="color-btn" data-color="green">Green</button>
+      <button class="color-btn" data-color="blue">Blue</button>
+      <button class="color-btn" data-color="yellow">Yellow</button>
+      <button class="color-btn" data-color="red">Red</button>
+      <button class="color-btn" data-color="black">Black</button>
+    </div>
+    
+  </div>
+
+  <script>
+    (function() {
+      "use strict";
+
+      // Get the card element
+      const card = document.getElementById('cardElement');
+      // Get the display span
+      const colorDisplay = document.getElementById('currentColorDisplay');
+
+      // Mapping from color name to actual CSS color value
+      const colorMap = {
+        green: '#00FF00',
+        blue: '#0000FF',
+        yellow: '#FFFF00',
+        red: '#FF0000',
+        black: '#000000'
+      };
+
+      // Function to set card background and update the label
+      function setBackgroundColor(colorName) {
+        // Get the color value from map
+        const colorValue = colorMap[colorName] || '#ffffff';
+        
+        // Apply to card background
+        card.style.backgroundColor = colorValue;
+        
+        // Update the display text
+        if (colorDisplay) {
+          colorDisplay.textContent = colorName.charAt(0).toUpperCase() + colorName.slice(1);
+        }
+      }
+
+      // Get all buttons
+      const buttons = document.querySelectorAll('.color-btn');
+
+      // Function to update button states
+      function updateActiveButton(activeButton) {
+        // Remove active class from all buttons
+        buttons.forEach(btn => {
+          btn.classList.remove('active');
+        });
+        
+        // Add active class to the clicked button
+        if (activeButton) {
+          activeButton.classList.add('active');
+        }
+      }
+
+      // Attach click event to each button
+      buttons.forEach(button => {
+        button.addEventListener('click', function(event) {
+          // Get the color name
+          const colorName = this.getAttribute('data-color');
+          
+          if (colorName) {
+            // Update card background
+            setBackgroundColor(colorName);
+            
+            // Update button states
+            updateActiveButton(this);
+          }
+        });
+      });
+      
+    })();
+  </script>
+</body>
+</html>
